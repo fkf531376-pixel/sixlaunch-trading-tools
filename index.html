@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Trading Tools — Free Calculators for Indian Traders</title>
+    <meta name="description" content="Free trading calculators for Indian stock market beginners: SIP calculator, position size (1% rule), brokerage & charges, risk–reward and lumpsum growth — from SixLaunch." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f6f3;
+        --surface: #ffffff;
+        --surface-2: #eef2ec;
+        --ink: #14201a;
+        --ink-soft: #43554b;
+        --line: #d8e0d7;
+        --accent: #0a7a4b;
+        --accent-strong: #065c38;
+        --accent-soft: #e2f2e8;
+        --gold: #b07d10;
+        --gold-soft: #faf0d7;
+        --red: #c0362c;
+        --red-soft: #fbe9e7;
+        --chart-grid: #dde5dc;
+        --shadow: 0 1px 2px rgba(20, 32, 26, .06), 0 8px 24px rgba(20, 32, 26, .06);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c120e;
+          --surface: #131b16;
+          --surface-2: #1a241d;
+          --ink: #e8f0e9;
+          --ink-soft: #9db3a4;
+          --line: #263329;
+          --accent: #2fbf71;
+          --accent-strong: #5ad68f;
+          --accent-soft: #173325;
+          --gold: #e0aa3e;
+          --gold-soft: #2c2410;
+          --red: #ff7a6e;
+          --red-soft: #331b18;
+          --chart-grid: #223028;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- Header ---------- */
+      .top { padding: 10px 0 4px; }
+      .top h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      .top h1 .tick { color: var(--accent); }
+      .top p {
+        margin: 10px 0 0;
+        max-width: 620px;
+        color: var(--ink-soft);
+        font-size: 16.5px;
+      }
+      .top p strong { color: var(--ink); }
+      .blog-link {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin-top: 16px;
+        padding: 10px 18px;
+        min-height: 44px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .blog-link:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .blog-link { color: #06130b; } .blog-link:hover { color: #06130b; } }
+
+      /* ---------- Ad slots ---------- */
+      .ad-slot {
+        margin: 22px 0;
+        border: 1.5px dashed var(--line);
+        border-radius: 12px;
+        background: var(--surface-2);
+        min-height: 96px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        text-align: center;
+        padding: 14px;
+        overflow: hidden;
+      }
+      .ad-slot .ad-label {
+        font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--ink-soft); font-weight: 700;
+      }
+      .ad-slot .ad-note { font-size: 13px; color: var(--ink-soft); }
+      .ad-slot.tall { min-height: 250px; }
+
+      /* ---------- Tool tabs ---------- */
+      .tabs {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        margin: 26px 0 18px;
+      }
+      .tab {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit; font-weight: 700; font-size: 14.5px;
+        padding: 10px 16px;
+        min-height: 44px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .tab:hover { border-color: var(--accent); }
+      .tab[aria-selected="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #06130b; } }
+      .tab:focus-visible, .blog-link:focus-visible, input:focus-visible, .seg button:focus-visible {
+        outline: 3px solid var(--gold); outline-offset: 2px;
+      }
+
+      /* ---------- Tool panels ---------- */
+      .tool {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .tool[hidden] { display: none; }
+      .tool h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+      .tool .lede { margin: 0 0 20px; color: var(--ink-soft); font-size: 15px; max-width: 640px; }
+      .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+      @media (max-width: 760px) { .tool-grid { grid-template-columns: 1fr; } .tool { padding: 18px 16px; } }
+
+      .field { margin-bottom: 18px; }
+      .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+      .field label { font-weight: 700; font-size: 14.5px; }
+      .field .val {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--accent-soft);
+        border-radius: 8px;
+        padding: 4px 6px 4px 10px;
+      }
+      .field .val .prefix { color: var(--accent-strong); font-weight: 700; font-size: 14px; }
+      .field .val input {
+        width: 92px;
+        border: 0; background: transparent; color: var(--ink);
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px;
+        text-align: right; padding: 2px;
+        min-height: 28px;
+      }
+      .field .val input:focus { outline: none; }
+      .field .val:focus-within { outline: 2px solid var(--accent); }
+      input[type="range"] {
+        width: 100%; accent-color: var(--accent); height: 32px; cursor: pointer;
+      }
+      .field .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+      .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+      .seg button {
+        appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-weight: 700; font-size: 14px;
+        padding: 8px 16px; min-height: 40px; border-radius: 8px; cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.14); }
+
+      /* results */
+      .results { background: var(--surface-2); border-radius: 12px; padding: 18px; }
+      .big-result { margin-bottom: 14px; }
+      .big-result .k { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+      .big-result .v { font-size: clamp(30px, 5vw, 40px); font-weight: 700; line-height: 1.15; color: var(--accent-strong); }
+      .big-result .v.neg { color: var(--red); }
+      .big-result .sub { font-size: 13.5px; color: var(--ink-soft); }
+      .rows { border-top: 1px solid var(--line); }
+      .row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+        padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+      }
+      .row:last-child { border-bottom: 0; }
+      .row .k { color: var(--ink-soft); }
+      .row .v { font-weight: 600; text-align: right; }
+      .row.total .k { color: var(--ink); font-weight: 800; }
+      .row.total .v { font-weight: 700; font-size: 17px; }
+      .row .v.pos { color: var(--accent-strong); }
+      .row .v.neg { color: var(--red); }
+      .warn {
+        margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+        background: var(--gold-soft); color: var(--ink); font-size: 14px; font-weight: 600;
+      }
+      .warn.bad { background: var(--red-soft); }
+      .warn[hidden] { display: none; }
+      .chart-box { margin-top: 16px; }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+      .legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+      .fineprint { font-size: 12.5px; color: var(--ink-soft); margin-top: 14px; }
+
+      /* ---------- Articles ---------- */
+      .learn { margin-top: 40px; }
+      .learn h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
+      .learn p.intro { color: var(--ink-soft); margin: 0 0 18px; max-width: 620px; }
+      .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        display: block; text-decoration: none; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; box-shadow: var(--shadow);
+      }
+      .card:hover { border-color: var(--accent); }
+      .card .tag {
+        display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--accent-strong); background: var(--accent-soft);
+        padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .card h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 800; line-height: 1.3; }
+      .card p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .card .go { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--accent-strong); font-size: 14.5px; }
+
+      footer {
+        margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+        color: var(--ink-soft); font-size: 13.5px;
+      }
+      footer p { margin: 0 0 8px; max-width: 760px; }
+      footer a { color: var(--accent-strong); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="top">
+        <h1>Trading <span class="tick">Tools</span></h1>
+        <p>Free calculators for Indian stock market beginners — <strong>SIP returns, position size, brokerage charges and risk–reward</strong>, worked out in rupees, in seconds. No sign-up, nothing to install.</p>
+        <a class="blog-link" href="https://sixlaunch.blogspot.com/" target="_blank" rel="noopener">Read the SixLaunch blog →</a>
+      </header>
+
+      <!-- ══════════ AD SLOT 1 · Monetag ══════════
+           Paste your Monetag ad tag (from your Monetag dashboard → Sites →
+           sixlaunch / this page → Get tag) INSIDE the .ad-slot div below,
+           replacing the placeholder text. The dashed box is only a holder so
+           the layout stays correct until the real tag is pasted. -->
+      <div class="ad-slot" data-ad="leaderboard">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-note">Ad space</span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Choose a calculator">
+        <button class="tab" role="tab" aria-selected="true" data-tool="sip">SIP Calculator</button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="position">Position Size · 1% Rule</button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="brokerage">Brokerage &amp; P&amp;L</button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="rr">Risk–Reward</button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="lumpsum">Lumpsum Growth</button>
+      </nav>
+
+      <!-- ═══════════ SIP ═══════════ -->
+      <section class="tool" id="tool-sip" role="tabpanel">
+        <h2>SIP Calculator</h2>
+        <p class="lede">See what a monthly SIP can grow into. Move the sliders — the numbers update as you type.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <div class="field-head">
+                <label for="sip-amt">Monthly investment</label>
+                <span class="val"><span class="prefix">₹</span><input id="sip-amt-num" type="number" inputmode="numeric" min="100" max="1000000" step="100" value="5000" aria-label="Monthly investment in rupees" /></span>
+              </div>
+              <input id="sip-amt" type="range" min="500" max="100000" step="500" value="5000" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="sip-ret">Expected return (per year)</label>
+                <span class="val"><input id="sip-ret-num" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="12" aria-label="Expected return percent" /><span class="prefix">%</span></span>
+              </div>
+              <input id="sip-ret" type="range" min="1" max="30" step="0.5" value="12" />
+              <div class="hint">Equity mutual funds have averaged roughly 12% a year over long periods — past returns don't guarantee future ones.</div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="sip-yrs">Time period</label>
+                <span class="val"><input id="sip-yrs-num" type="number" inputmode="numeric" min="1" max="40" step="1" value="15" aria-label="Years" /><span class="prefix">yrs</span></span>
+              </div>
+              <input id="sip-yrs" type="range" min="1" max="40" step="1" value="15" />
+            </div>
+          </div>
+          <div>
+            <div class="results">
+              <div class="big-result">
+                <div class="k">Maturity value</div>
+                <div class="v mono" id="sip-maturity">—</div>
+                <div class="sub" id="sip-maturity-words"></div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="k">You invest</span><span class="v mono" id="sip-invested">—</span></div>
+                <div class="row"><span class="k">Estimated gains</span><span class="v mono pos" id="sip-gains">—</span></div>
+              </div>
+              <div class="chart-box">
+                <svg id="sip-donut" viewBox="0 0 200 200" role="img" aria-label="Chart comparing money invested versus estimated gains"></svg>
+                <div class="legend">
+                  <span><span class="sw" style="background:var(--accent)"></span>Invested</span>
+                  <span><span class="sw" style="background:var(--gold)"></span>Est. gains</span>
+                </div>
+              </div>
+            </div>
+            <p class="fineprint">Returns are assumed to be the same every year and compounded monthly. Real markets move up and down, so treat this as a planning estimate, not a promise.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ POSITION SIZE ═══════════ -->
+      <section class="tool" id="tool-position" role="tabpanel" hidden>
+        <h2>Position Size Calculator — the 1% Rule</h2>
+        <p class="lede">Professionals decide quantity from risk, not from gut feeling. Risk a fixed slice of your capital on one trade, and the quantity works itself out.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <div class="field-head"><label>Direction</label></div>
+              <div class="seg" role="group" aria-label="Trade direction">
+                <button id="pos-long" aria-pressed="true">Long (buy first)</button>
+                <button id="pos-short" aria-pressed="false">Short (sell first)</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="pos-cap">Total capital</label>
+                <span class="val"><span class="prefix">₹</span><input id="pos-cap-num" type="number" inputmode="numeric" min="1000" max="100000000" step="1000" value="100000" aria-label="Total capital in rupees" /></span>
+              </div>
+              <input id="pos-cap" type="range" min="10000" max="1000000" step="5000" value="100000" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="pos-risk">Risk per trade</label>
+                <span class="val"><input id="pos-risk-num" type="number" inputmode="decimal" min="0.1" max="10" step="0.25" value="1" aria-label="Risk percent" /><span class="prefix">%</span></span>
+              </div>
+              <input id="pos-risk" type="range" min="0.25" max="5" step="0.25" value="1" />
+              <div class="hint">1% is the classic beginner setting — one bad trade can never hurt much.</div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="pos-entry-num">Entry price</label>
+                <span class="val"><span class="prefix">₹</span><input id="pos-entry-num" type="number" inputmode="decimal" min="0" step="0.05" value="1500" aria-label="Entry price" /></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="pos-sl-num">Stop-loss price</label>
+                <span class="val"><span class="prefix">₹</span><input id="pos-sl-num" type="number" inputmode="decimal" min="0" step="0.05" value="1455" aria-label="Stop loss price" /></span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="results">
+              <div class="big-result">
+                <div class="k">Buy this quantity</div>
+                <div class="v mono"><span id="pos-qty">—</span><span style="font-size:.45em; font-weight:600;"> shares</span></div>
+                <div class="sub" id="pos-qty-note"></div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="k">Max you can lose (at stop-loss)</span><span class="v mono neg" id="pos-risk-amt">—</span></div>
+                <div class="row"><span class="k">Risk per share</span><span class="v mono" id="pos-rps">—</span></div>
+                <div class="row"><span class="k">Position value</span><span class="v mono" id="pos-value">—</span></div>
+                <div class="row"><span class="k">Share of capital used</span><span class="v mono" id="pos-share">—</span></div>
+              </div>
+              <div class="warn" id="pos-warn" hidden></div>
+            </div>
+            <p class="fineprint">Formula: Quantity = (Capital × Risk%) ÷ (Entry − Stop-loss). Quantity is rounded down so your risk never crosses the limit you set. Full guide: <a href="https://sixlaunch.blogspot.com/" target="_blank" rel="noopener" style="color:var(--accent-strong); font-weight:700;">SixLaunch blog</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ BROKERAGE ═══════════ -->
+      <section class="tool" id="tool-brokerage" role="tabpanel" hidden>
+        <h2>Brokerage &amp; Charges Calculator</h2>
+        <p class="lede">A trade that looks profitable can turn red after charges. Enter your buy and sell prices to see the real, after-charges profit on NSE equity trades.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <div class="field-head"><label>Segment</label></div>
+              <div class="seg" role="group" aria-label="Segment">
+                <button id="brk-delivery" aria-pressed="true">Delivery</button>
+                <button id="brk-intraday" aria-pressed="false">Intraday</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="brk-buy-num">Buy price</label>
+                <span class="val"><span class="prefix">₹</span><input id="brk-buy-num" type="number" inputmode="decimal" min="0" step="0.05" value="500" aria-label="Buy price" /></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="brk-sell-num">Sell price</label>
+                <span class="val"><span class="prefix">₹</span><input id="brk-sell-num" type="number" inputmode="decimal" min="0" step="0.05" value="520" aria-label="Sell price" /></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="brk-qty">Quantity</label>
+                <span class="val"><input id="brk-qty-num" type="number" inputmode="numeric" min="1" max="10000000" step="1" value="100" aria-label="Quantity" /></span>
+              </div>
+              <input id="brk-qty" type="range" min="1" max="2000" step="1" value="100" />
+            </div>
+          </div>
+          <div>
+            <div class="results">
+              <div class="big-result">
+                <div class="k">Net profit / loss (after all charges)</div>
+                <div class="v mono" id="brk-net">—</div>
+                <div class="sub" id="brk-net-sub"></div>
+              </div>
+              <div class="rows" id="brk-rows"></div>
+            </div>
+            <p class="fineprint">Estimates use typical discount-broker charges for NSE equity: delivery brokerage ₹0, intraday brokerage 0.03% or ₹20 per order (whichever is lower), STT 0.1% on delivery (buy + sell) / 0.025% on intraday sell, exchange charges ≈0.003%, SEBI charges ₹10 per crore, stamp duty 0.015% delivery / 0.003% intraday on the buy side, GST 18% on brokerage + exchange + SEBI charges, and a DP charge of about ₹16 on delivery sells. Your broker's contract note is the final word.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ RISK–REWARD ═══════════ -->
+      <section class="tool" id="tool-rr" role="tabpanel" hidden>
+        <h2>Risk–Reward Calculator</h2>
+        <p class="lede">Before entering, check whether the trade is worth taking. A setup that risks ₹1 to make at least ₹2 gives you room to be wrong half the time and still come out ahead.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <div class="field-head"><label>Direction</label></div>
+              <div class="seg" role="group" aria-label="Trade direction">
+                <button id="rr-long" aria-pressed="true">Long (buy first)</button>
+                <button id="rr-short" aria-pressed="false">Short (sell first)</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="rr-entry-num">Entry price</label>
+                <span class="val"><span class="prefix">₹</span><input id="rr-entry-num" type="number" inputmode="decimal" min="0" step="0.05" value="1000" aria-label="Entry price" /></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="rr-sl-num">Stop-loss price</label>
+                <span class="val"><span class="prefix">₹</span><input id="rr-sl-num" type="number" inputmode="decimal" min="0" step="0.05" value="960" aria-label="Stop loss price" /></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="rr-tgt-num">Target price</label>
+                <span class="val"><span class="prefix">₹</span><input id="rr-tgt-num" type="number" inputmode="decimal" min="0" step="0.05" value="1120" aria-label="Target price" /></span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="rr-qty-num">Quantity</label>
+                <span class="val"><input id="rr-qty-num" type="number" inputmode="numeric" min="1" step="1" value="50" aria-label="Quantity" /></span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="results">
+              <div class="big-result">
+                <div class="k">Risk–reward ratio</div>
+                <div class="v mono" id="rr-ratio">—</div>
+                <div class="sub" id="rr-verdict"></div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="k">Risk per share</span><span class="v mono neg" id="rr-risk-share">—</span></div>
+                <div class="row"><span class="k">Reward per share</span><span class="v mono pos" id="rr-reward-share">—</span></div>
+                <div class="row"><span class="k">If stop-loss hits, you lose</span><span class="v mono neg" id="rr-maxloss">—</span></div>
+                <div class="row"><span class="k">If target hits, you make</span><span class="v mono pos" id="rr-maxgain">—</span></div>
+                <div class="row"><span class="k">Win rate needed to break even</span><span class="v mono" id="rr-breakeven">—</span></div>
+              </div>
+              <div class="warn" id="rr-warn" hidden></div>
+            </div>
+            <p class="fineprint">Break-even win rate = Risk ÷ (Risk + Reward). At a 1 : 2 ratio you only need to win 1 trade in 3 to stay level — that's why the ratio matters more than prediction.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ LUMPSUM ═══════════ -->
+      <section class="tool" id="tool-lumpsum" role="tabpanel" hidden>
+        <h2>Lumpsum Growth Calculator</h2>
+        <p class="lede">One amount, invested once, growing with compound interest. This is also how bonuses, matured FDs and one-time investments grow when moved into market-linked options.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <div class="field-head">
+                <label for="lum-amt">One-time investment</label>
+                <span class="val"><span class="prefix">₹</span><input id="lum-amt-num" type="number" inputmode="numeric" min="100" max="100000000" step="500" value="100000" aria-label="One-time investment in rupees" /></span>
+              </div>
+              <input id="lum-amt" type="range" min="1000" max="1000000" step="1000" value="100000" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="lum-ret">Expected return (per year)</label>
+                <span class="val"><input id="lum-ret-num" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="12" aria-label="Expected return percent" /><span class="prefix">%</span></span>
+              </div>
+              <input id="lum-ret" type="range" min="1" max="30" step="0.5" value="12" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="lum-yrs">Time period</label>
+                <span class="val"><input id="lum-yrs-num" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" aria-label="Years" /><span class="prefix">yrs</span></span>
+              </div>
+              <input id="lum-yrs" type="range" min="1" max="40" step="1" value="10" />
+            </div>
+          </div>
+          <div>
+            <div class="results">
+              <div class="big-result">
+                <div class="k">Maturity value</div>
+                <div class="v mono" id="lum-maturity">—</div>
+                <div class="sub" id="lum-maturity-words"></div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="k">You invest</span><span class="v mono" id="lum-invested">—</span></div>
+                <div class="row"><span class="k">Estimated gains</span><span class="v mono pos" id="lum-gains">—</span></div>
+                <div class="row"><span class="k">Money multiplier</span><span class="v mono" id="lum-mult">—</span></div>
+              </div>
+              <div class="chart-box">
+                <svg id="lum-chart" viewBox="0 0 340 190" role="img" aria-label="Line chart of investment growth over time"></svg>
+                <div class="legend">
+                  <span><span class="sw" style="background:var(--accent)"></span>Total value</span>
+                  <span><span class="sw" style="background:var(--gold)"></span>Amount invested</span>
+                </div>
+              </div>
+            </div>
+            <p class="fineprint">Compounded once a year at a steady assumed rate. Real returns vary year to year; use this for planning, not prediction.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ AD SLOT 2 · Monetag ══════════
+           Paste your second Monetag tag INSIDE this .ad-slot div, replacing
+           the placeholder text (in-feed / in-page push format works well here). -->
+      <div class="ad-slot tall" data-ad="in-content">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-note">Ad space</span>
+      </div>
+
+      <!-- ═══════════ LEARN ═══════════ -->
+      <section class="learn">
+        <h2>Learn the basics on SixLaunch</h2>
+        <p class="intro">These tools pair with the free beginner guides on the blog — read the concept, then run your own numbers here.</p>
+        <div class="cards">
+          <a class="card" href="https://sixlaunch.blogspot.com/2026/11/futures-options-fo-trading-risks-beginners-india-2026.html" target="_blank" rel="noopener">
+            <span class="tag">Risk first</span>
+            <h3>Futures &amp; Options (F&amp;O): Why 9 in 10 Beginners Lose Money</h3>
+            <p>What F&amp;O really is, the SEBI numbers on retail losses, and the risks to understand before your first trade.</p>
+            <span class="go">Read the guide →</span>
+          </a>
+          <a class="card" href="https://sixlaunch.blogspot.com/2026/11/sensex-nifty-explained-beginners-india-2026.html" target="_blank" rel="noopener">
+            <span class="tag">Market basics</span>
+            <h3>Sensex &amp; Nifty Explained for Beginners</h3>
+            <p>What the two big indices mean, how they are calculated, and why they move up and down every day.</p>
+            <span class="go">Read the guide →</span>
+          </a>
+          <a class="card" href="https://sixlaunch.blogspot.com/2026/11/pe-ratio-explained-beginners-india-2026.html" target="_blank" rel="noopener">
+            <span class="tag">Valuation</span>
+            <h3>P/E Ratio Explained: Is a Stock Cheap or Expensive?</h3>
+            <p>The simplest valuation number every beginner should know — how to read it and when it misleads.</p>
+            <span class="go">Read the guide →</span>
+          </a>
+          <a class="card" href="https://sixlaunch.blogspot.com/2026/11/ipo-explained-beginners-india-2026.html" target="_blank" rel="noopener">
+            <span class="tag">New listings</span>
+            <h3>IPO Explained: How Companies List on the Stock Market</h3>
+            <p>From application to allotment to listing day — the full IPO journey in plain, simple language.</p>
+            <span class="go">Read the guide →</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p><strong>Education only.</strong> These calculators are learning tools, not investment advice, tips, or return guarantees. Markets carry risk — read all scheme and product documents carefully, and consider speaking to a SEBI-registered investment adviser before investing real money.</p>
+        <p>Trading Tools by <a href="https://sixlaunch.blogspot.com/" target="_blank" rel="noopener">SixLaunch</a> — simple trading and money guides for everyone.</p>
+      </footer>
+
+    </div>
+
+    <!-- ══════════ Monetag ══════════
+         Site-wide Monetag formats (Vignette / In-Page Push / Smart Tag):
+         paste the ad tag Monetag gives you for this site right here,
+         just before the closing body tag. The two .ad-slot boxes above are
+         for banner / in-page tags. Nothing ad-related is pre-filled because
+         Monetag tags carry your personal zone IDs. -->
+
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- formatting ---------- */
+      function inr(n, dec) {
+        if (!isFinite(n)) return "—";
+        return "₹" + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+      }
+      function inrSigned(n, dec) {
+        if (!isFinite(n)) return "—";
+        return (n < 0 ? "−" : "") + inr(n, dec);
+      }
+      function inWords(n) {
+        if (!isFinite(n) || n <= 0) return "";
+        if (n >= 1e7) return "≈ ₹" + (n / 1e7).toFixed(2) + " crore";
+        if (n >= 1e5) return "≈ ₹" + (n / 1e5).toFixed(2) + " lakh";
+        if (n >= 1e3) return "≈ ₹" + (n / 1e3).toFixed(1) + " thousand";
+        return "";
+      }
+      function num(id) {
+        var v = parseFloat($(id).value);
+        return isFinite(v) ? v : 0;
+      }
+      /* link a range slider and a number box both ways */
+      function pair(rangeId, numId, cb) {
+        var r = $(rangeId), n = $(numId);
+        r.addEventListener("input", function () { n.value = r.value; cb(); });
+        n.addEventListener("input", function () {
+          var v = parseFloat(n.value);
+          if (isFinite(v)) { r.value = v; }
+          cb();
+        });
+      }
+      function segPair(aId, bId, cb) {
+        var a = $(aId), b = $(bId);
+        function set(which) {
+          a.setAttribute("aria-pressed", which === "a" ? "true" : "false");
+          b.setAttribute("aria-pressed", which === "b" ? "true" : "false");
+          cb(which);
+        }
+        a.addEventListener("click", function () { set("a"); });
+        b.addEventListener("click", function () { set("b"); });
+        return function () { return a.getAttribute("aria-pressed") === "true" ? "a" : "b"; };
+      }
+
+      /* ---------- tabs ---------- */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+          ["sip", "position", "brokerage", "rr", "lumpsum"].forEach(function (k) {
+            $("tool-" + k).hidden = k !== t.getAttribute("data-tool");
+          });
+        });
+      });
+
+      /* ---------- SIP ---------- */
+      function donut(el, frac) {
+        var r = 78, c = 2 * Math.PI * r;
+        var off = c * (1 - Math.max(0, Math.min(1, frac)));
+        el.innerHTML =
+          '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="var(--gold)" stroke-width="26"/>' +
+          '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="26" ' +
+          'stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" transform="rotate(-90 100 100)"/>';
+      }
+      function calcSIP() {
+        var p = num("sip-amt-num"), annual = num("sip-ret-num"), yrs = num("sip-yrs-num");
+        var months = Math.round(yrs * 12), i = annual / 1200;
+        var invested = p * months, fv;
+        if (months <= 0 || p <= 0) { fv = 0; invested = 0; }
+        else if (i === 0) { fv = invested; }
+        else { fv = p * ((Math.pow(1 + i, months) - 1) / i) * (1 + i); }
+        $("sip-maturity").textContent = inr(Math.round(fv));
+        $("sip-maturity-words").textContent = inWords(fv);
+        $("sip-invested").textContent = inr(invested);
+        $("sip-gains").textContent = inr(Math.round(fv - invested));
+        donut($("sip-donut"), fv > 0 ? invested / fv : 0);
+      }
+      pair("sip-amt", "sip-amt-num", calcSIP);
+      pair("sip-ret", "sip-ret-num", calcSIP);
+      pair("sip-yrs", "sip-yrs-num", calcSIP);
+      calcSIP();
+
+      /* ---------- Position size ---------- */
+      var posDir = "long";
+      segPair("pos-long", "pos-short", function (w) { posDir = w === "a" ? "long" : "short"; calcPos(); });
+      function calcPos() {
+        var cap = num("pos-cap-num"), riskPct = num("pos-risk-num");
+        var entry = num("pos-entry-num"), sl = num("pos-sl-num");
+        var riskAmt = cap * riskPct / 100;
+        var rps = posDir === "long" ? entry - sl : sl - entry;
+        var warn = $("pos-warn");
+        $("pos-risk-amt").textContent = inr(Math.round(riskAmt));
+        if (rps <= 0 || entry <= 0) {
+          $("pos-qty").textContent = "0";
+          $("pos-rps").textContent = "—";
+          $("pos-value").textContent = "—";
+          $("pos-share").textContent = "—";
+          $("pos-qty-note").textContent = "";
+          warn.hidden = false;
+          warn.className = "warn bad";
+          warn.textContent = posDir === "long"
+            ? "For a long trade the stop-loss must be below the entry price."
+            : "For a short trade the stop-loss must be above the entry price.";
+          return;
+        }
+        var qty = Math.floor(riskAmt / rps);
+        var value = qty * entry;
+        $("pos-qty").textContent = qty.toLocaleString("en-IN");
+        $("pos-qty-note").textContent = qty === 0 ? "Your risk budget is too small for even 1 share at this stop-loss distance." : "";
+        $("pos-rps").textContent = inr(rps, 2);
+        $("pos-value").textContent = inr(Math.round(value));
+        $("pos-share").textContent = cap > 0 ? (value / cap * 100).toFixed(1) + "%" : "—";
+        if (riskPct > 2) {
+          warn.hidden = false; warn.className = "warn";
+          warn.textContent = "Risking more than 2% per trade is aggressive — a short losing streak can cut deep into your capital.";
+        } else if (value > cap) {
+          warn.hidden = false; warn.className = "warn";
+          warn.textContent = "This position is bigger than your whole capital — it would need leverage. Widen the stop-loss distance in your plan or skip the trade.";
+        } else { warn.hidden = true; }
+      }
+      pair("pos-cap", "pos-cap-num", calcPos);
+      pair("pos-risk", "pos-risk-num", calcPos);
+      $("pos-entry-num").addEventListener("input", calcPos);
+      $("pos-sl-num").addEventListener("input", calcPos);
+      calcPos();
+
+      /* ---------- Brokerage & P&L ---------- */
+      var brkSeg = "delivery";
+      segPair("brk-delivery", "brk-intraday", function (w) { brkSeg = w === "a" ? "delivery" : "intraday"; calcBrk(); });
+      function calcBrk() {
+        var buy = num("brk-buy-num"), sell = num("brk-sell-num"), qty = Math.max(0, Math.floor(num("brk-qty-num")));
+        var buyTurn = buy * qty, sellTurn = sell * qty, turn = buyTurn + sellTurn;
+        var gross = (sell - buy) * qty;
+        var brokerage, stt, stamp;
+        if (brkSeg === "delivery") {
+          brokerage = 0;
+          stt = 0.001 * turn;
+          stamp = 0.00015 * buyTurn;
+        } else {
+          brokerage = Math.min(0.0003 * buyTurn, 20) + Math.min(0.0003 * sellTurn, 20);
+          stt = 0.00025 * sellTurn;
+          stamp = 0.00003 * buyTurn;
+        }
+        var exch = 0.00003 * turn;
+        var sebi = 0.000001 * turn; /* ₹10 per crore of turnover */
+        var gst = 0.18 * (brokerage + exch + sebi);
+        var dp = brkSeg === "delivery" && qty > 0 ? 15.93 : 0;
+        var total = brokerage + stt + exch + sebi + stamp + gst + dp;
+        var net = gross - total;
+        var netEl = $("brk-net");
+        netEl.textContent = inrSigned(Math.round(net * 100) / 100, 2);
+        netEl.className = "v mono" + (net < 0 ? " neg" : "");
+        $("brk-net-sub").textContent =
+          "Gross " + inrSigned(Math.round(gross * 100) / 100, 2) + " before charges · " +
+          "you need the price to move about " + inr(qty > 0 ? total / qty : 0, 2) + " per share just to break even.";
+        function row(k, v, cls) {
+          return '<div class="row"><span class="k">' + k + '</span><span class="v mono ' + (cls || "") + '">' + v + "</span></div>";
+        }
+        var h = "";
+        h += row("Turnover (buy + sell)", inr(Math.round(turn)));
+        h += row("Gross profit / loss", inrSigned(Math.round(gross * 100) / 100, 2), gross < 0 ? "neg" : "pos");
+        h += row("Brokerage", inr(brokerage, 2));
+        h += row("STT", inr(stt, 2));
+        h += row("Exchange charges", inr(exch, 2));
+        h += row("SEBI charges", inr(sebi, 2));
+        h += row("Stamp duty", inr(stamp, 2));
+        h += row("GST (18%)", inr(gst, 2));
+        if (brkSeg === "delivery") h += row("DP charge (sell)", inr(dp, 2));
+        h += '<div class="row total"><span class="k">Total charges</span><span class="v mono">' + inr(total, 2) + "</span></div>";
+        $("brk-rows").innerHTML = h;
+      }
+      pair("brk-qty", "brk-qty-num", calcBrk);
+      $("brk-buy-num").addEventListener("input", calcBrk);
+      $("brk-sell-num").addEventListener("input", calcBrk);
+      calcBrk();
+
+      /* ---------- Risk–Reward ---------- */
+      var rrDir = "long";
+      segPair("rr-long", "rr-short", function (w) { rrDir = w === "a" ? "long" : "short"; calcRR(); });
+      function calcRR() {
+        var entry = num("rr-entry-num"), sl = num("rr-sl-num"), tgt = num("rr-tgt-num"), qty = Math.max(0, Math.floor(num("rr-qty-num")));
+        var risk, reward;
+        if (rrDir === "long") { risk = entry - sl; reward = tgt - entry; }
+        else { risk = sl - entry; reward = entry - tgt; }
+        var warn = $("rr-warn");
+        if (risk <= 0 || reward <= 0 || entry <= 0) {
+          $("rr-ratio").textContent = "—";
+          $("rr-verdict").textContent = "";
+          ["rr-risk-share", "rr-reward-share", "rr-maxloss", "rr-maxgain", "rr-breakeven"].forEach(function (id) { $(id).textContent = "—"; });
+          warn.hidden = false; warn.className = "warn bad";
+          warn.textContent = rrDir === "long"
+            ? "For a long trade: stop-loss below entry, target above entry."
+            : "For a short trade: stop-loss above entry, target below entry.";
+          return;
+        }
+        warn.hidden = true;
+        var ratio = reward / risk;
+        $("rr-ratio").textContent = "1 : " + ratio.toFixed(2);
+        $("rr-verdict").textContent =
+          ratio >= 2 ? "Strong setup — reward is at least double the risk." :
+          ratio >= 1.5 ? "Decent setup — reward clearly beats the risk." :
+          ratio >= 1 ? "Thin edge — you must win more often than you lose." :
+          "Poor setup — you risk more than you can make. Most traders skip these.";
+        $("rr-risk-share").textContent = inr(risk, 2);
+        $("rr-reward-share").textContent = inr(reward, 2);
+        $("rr-maxloss").textContent = inr(Math.round(risk * qty));
+        $("rr-maxgain").textContent = inr(Math.round(reward * qty));
+        $("rr-breakeven").textContent = (risk / (risk + reward) * 100).toFixed(1) + "% of trades";
+      }
+      ["rr-entry-num", "rr-sl-num", "rr-tgt-num", "rr-qty-num"].forEach(function (id) {
+        $(id).addEventListener("input", calcRR);
+      });
+      calcRR();
+
+      /* ---------- Lumpsum ---------- */
+      function lineChart(el, principal, annual, yrs) {
+        var W = 340, H = 190, padL = 8, padR = 8, padT = 12, padB = 22;
+        var maxV = principal * Math.pow(1 + annual / 100, yrs);
+        if (!(maxV > principal)) maxV = principal * 1.1;
+        function X(t) { return padL + (W - padL - padR) * (yrs > 0 ? t / yrs : 0); }
+        function Y(v) { return padT + (H - padT - padB) * (1 - v / maxV); }
+        var pts = [], steps = Math.max(1, Math.min(40, Math.round(yrs)));
+        for (var t = 0; t <= steps; t++) {
+          var yr = yrs * t / steps;
+          pts.push(X(yr).toFixed(1) + "," + Y(principal * Math.pow(1 + annual / 100, yr)).toFixed(1));
+        }
+        var grid = "";
+        for (var g = 1; g <= 3; g++) {
+          var gy = padT + (H - padT - padB) * g / 4;
+          grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--chart-grid)" stroke-width="1"/>';
+        }
+        el.innerHTML = grid +
+          '<line x1="' + X(0) + '" y1="' + Y(principal) + '" x2="' + X(yrs) + '" y2="' + Y(principal) + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4"/>' +
+          '<polyline points="' + pts.join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<circle cx="' + X(yrs) + '" cy="' + Y(maxV) + '" r="4" fill="var(--accent)"/>' +
+          '<text x="' + padL + '" y="' + (H - 6) + '" font-size="11" fill="var(--ink-soft)">Today</text>' +
+          '<text x="' + (W - padR) + '" y="' + (H - 6) + '" font-size="11" fill="var(--ink-soft)" text-anchor="end">Year ' + yrs + "</text>";
+      }
+      function calcLum() {
+        var p = num("lum-amt-num"), annual = num("lum-ret-num"), yrs = num("lum-yrs-num");
+        var fv = p * Math.pow(1 + annual / 100, yrs);
+        $("lum-maturity").textContent = inr(Math.round(fv));
+        $("lum-maturity-words").textContent = inWords(fv);
+        $("lum-invested").textContent = inr(p);
+        $("lum-gains").textContent = inr(Math.round(fv - p));
+        $("lum-mult").textContent = p > 0 ? (fv / p).toFixed(2) + "×" : "—";
+        lineChart($("lum-chart"), p, annual, yrs);
+      }
+      pair("lum-amt", "lum-amt-num", calcLum);
+      pair("lum-ret", "lum-ret-num", calcLum);
+      pair("lum-yrs", "lum-yrs-num", calcLum);
+      calcLum();
+    </script>
+  </body>
+</html>
